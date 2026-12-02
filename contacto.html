@@ -3,14 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contacta al equipo de TravelGo para comenzar a planear tu próximo viaje.">
   <title>Contacto | TravelGo</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/estilos.css" rel="stylesheet">
+  <style>
+    :root { --tg-ink:#172d3b; --tg-muted:#687985; --tg-teal:#087e83; --tg-lime:#d7f36a; --tg-paper:#f5f8f7; }
+    body { color:var(--tg-ink); font-family:'DM Sans',sans-serif; background:var(--tg-paper); }
+    h1,h2,h3,.navbar-brand { font-family:'Manrope',sans-serif; }
+    .navbar { --bs-navbar-padding-y:.95rem; background:rgba(255,255,255,.97); }
+    .brand-mark { display:inline-grid; place-items:center; width:2.1rem; height:2.1rem; margin-right:.55rem; border-radius:50% 50% 50% 12%; background:var(--tg-teal); color:#fff; transform:rotate(-12deg); }
+    .brand-mark i { transform:rotate(12deg); }
+    .navbar-brand { color:var(--tg-ink); font-weight:800; letter-spacing:-.06em; }
+    .nav-link { color:#4e626f; font-size:.94rem; font-weight:600; }
+    .nav-link:hover,.nav-link.active { color:var(--tg-teal); }
+    .btn-teal { color:#fff; background:var(--tg-teal); border-color:var(--tg-teal); }
+    .btn-teal:hover { color:#fff; background:#06686c; border-color:#06686c; }
+    .contact-hero { position:relative; padding:5rem 0 4.5rem; overflow:hidden; color:#fff; background:#31515e url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85') center 54%/cover no-repeat; }
+    .contact-hero::before { position:absolute; inset:0; content:''; background:linear-gradient(90deg,rgba(10,32,43,.82),rgba(12,35,45,.3)); }
+    .contact-hero .container { position:relative; }
+    .contact-hero h1 { max-width:700px; font-size:clamp(2.6rem,5.5vw,4.25rem); font-weight:800; letter-spacing:-.065em; }
+    .contact-hero p { max-width:560px; color:rgba(255,255,255,.86); font-size:1.08rem; line-height:1.7; }
+    .contact-section { padding:4rem 0 5rem; }
+    .contact-card { height:100%; padding:1.5rem; border:0; border-radius:1rem; background:#fff; box-shadow:0 10px 34px rgba(24,48,59,.08); }
+    .contact-icon { display:grid; place-items:center; width:3rem; height:3rem; margin-bottom:1.1rem; border-radius:.9rem; color:var(--tg-teal); background:#e7f4f1; font-size:1.3rem; }
+    .contact-card h2 { font-size:1.15rem; font-weight:800; }
+    .contact-card p { color:var(--tg-muted); }
+    .contact-card a { color:var(--tg-teal); font-weight:700; text-decoration:none; }
+    .contact-cta { padding:2rem; border-radius:1rem; color:#fff; background:var(--tg-teal); }
+    .contact-cta h2 { font-weight:800; letter-spacing:-.04em; }
+    .btn-lime { color:#20333a; background:var(--tg-lime); border-color:var(--tg-lime); font-weight:700; }
+    .btn-lime:hover { color:#20333a; background:#c9e65c; border-color:#c9e65c; }
+    footer { padding:3.25rem 0 1.5rem; color:#d5e1e3; background:#142c38; }
+    footer .footer-brand { color:#fff; font-size:1.35rem; font-weight:800; letter-spacing:-.05em; }
+    footer p,footer a { color:#b9c9cc; }
+    footer a { text-decoration:none; }
+    footer a:hover { color:#fff; }
+    .footer-bottom { margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,.13); color:#9fb2b7; font-size:.85rem; }
+    @media(max-width:767.98px) { .contact-hero { padding:4rem 0 3.5rem; } .contact-section { padding:3rem 0 4rem; } }
+  </style>
 </head>
 <body>
+  <!-- Navegación principal -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand brand-name d-flex align-items-center" href="index.html"><span class="brand-mark"><i class="bi bi-compass-fill"></i></span>TravelGo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+          <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes</a></li>
+          <li class="nav-item"><a class="nav-link" href="reservaciones.html">Reservaciones</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-teal rounded-pill px-4" href="reservaciones.html">Planear un viaje</a>
+      </div>
+    </div>
+  </nav>
+
   <main>
-    <h1>Contacto</h1>
+    <!-- Encabezado de contacto -->
+    <header class="contact-hero">
+      <div class="container">
+        <span class="text-uppercase fw-bold small" style="color:var(--tg-lime);letter-spacing:.14em">Estamos para ayudarte</span>
+        <h1 class="mt-2 mb-3">Hablemos de tu próximo viaje</h1>
+        <p class="mb-0">Cuéntanos qué tienes en mente. Nuestro equipo puede ayudarte a encontrar el destino y la experiencia ideales.</p>
+      </div>
+    </header>
+
+    <!-- Canales de contacto -->
+    <section class="contact-section" aria-labelledby="contactWays">
+      <div class="container">
+        <div class="mb-4 mb-lg-5"><span class="text-uppercase fw-bold small" style="color:var(--tg-teal);letter-spacing:.14em">Contacto TravelGo</span><h2 class="h2 fw-bold mt-2 mb-2" id="contactWays">¿Cómo podemos ayudarte?</h2><p class="text-secondary mb-0">Elige el medio que te resulte más cómodo para comunicarte con nosotros.</p></div>
+        <div class="row g-4">
+          <div class="col-12 col-md-4"><article class="contact-card"><span class="contact-icon"><i class="bi bi-envelope"></i></span><h2>Correo electrónico</h2><p>Escríbenos tus dudas o cuéntanos qué viaje estás planeando.</p><a href="mailto:hola@travelgo.mx">hola@travelgo.mx <i class="bi bi-arrow-up-right ms-1"></i></a></article></div>
+          <div class="col-12 col-md-4"><article class="contact-card"><span class="contact-icon"><i class="bi bi-telephone"></i></span><h2>Llámanos</h2><p>Estamos disponibles para orientarte sobre destinos y paquetes.</p><a href="tel:+525555501234">+52 55 5550 1234 <i class="bi bi-arrow-up-right ms-1"></i></a></article></div>
+          <div class="col-12 col-md-4"><article class="contact-card"><span class="contact-icon"><i class="bi bi-geo-alt"></i></span><h2>Visítanos</h2><p>Con gusto te atendemos en nuestra oficina en:</p><strong>Ciudad de México, México</strong></article></div>
+        </div>
+        <div class="contact-cta mt-4 mt-lg-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div><h2 class="h4 mb-1">¿Ya tienes un destino en mente?</h2><p class="mb-0 text-white-50">Consulta nuestras opciones y empieza a organizarlo.</p></div>
+          <a class="btn btn-lime rounded-pill px-4" href="destinos.html">Explorar destinos <i class="bi bi-arrow-up-right ms-2"></i></a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5"><a class="footer-brand text-decoration-none" href="index.html"><i class="bi bi-compass-fill me-2"></i>TravelGo</a><p class="mt-3 mb-0">Creamos viajes para acercarte a lugares, culturas y momentos que recordarás toda la vida.</p></div>
+        <div class="col-6 col-md-3"><h2 class="h6 text-white fw-bold">Explora</h2><ul class="list-unstyled d-grid gap-2"><li><a href="destinos.html">Destinos</a></li><li><a href="paquetes.html">Paquetes</a></li><li><a href="reservaciones.html">Reservaciones</a></li></ul></div>
+        <div class="col-6 col-md-4"><h2 class="h6 text-white fw-bold">Contáctanos</h2><ul class="list-unstyled d-grid gap-2"><li><a href="mailto:hola@travelgo.mx"><i class="bi bi-envelope me-2"></i>hola@travelgo.mx</a></li><li><a href="tel:+525555501234"><i class="bi bi-telephone me-2"></i>+52 55 5550 1234</a></li><li><span><i class="bi bi-geo-alt me-2"></i>Ciudad de México, México</span></li></ul></div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between gap-2"><span>© 2026 TravelGo. Agencia de viajes.</span><span>Viaja lejos, vuelve con historias.</span></div>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/app.js"></script>
 </body>
