@@ -30,14 +30,16 @@
     .contact-hero p { max-width:560px; color:rgba(255,255,255,.86); font-size:1.08rem; line-height:1.7; }
     .contact-section { padding:4rem 0 5rem; }
     .contact-card { height:100%; padding:1.5rem; border:0; border-radius:1rem; background:#fff; box-shadow:0 10px 34px rgba(24,48,59,.08); }
+    .contact-form-card { padding:clamp(1.25rem,3vw,2rem); border:0; border-radius:1rem; background:#fff; box-shadow:0 10px 34px rgba(24,48,59,.08); }
+    .contact-form-card .form-label { font-size:.9rem; font-weight:700; }
+    .contact-form-card .form-control { min-height:48px; border-color:#dce5e4; }
+    .contact-form-card textarea.form-control { min-height:150px; resize:vertical; }
+    .contact-form-card .form-control:focus { border-color:#73b8b5; box-shadow:0 0 0 .2rem rgba(8,126,131,.13); }
     .contact-icon { display:grid; place-items:center; width:3rem; height:3rem; margin-bottom:1.1rem; border-radius:.9rem; color:var(--tg-teal); background:#e7f4f1; font-size:1.3rem; }
+    .contact-info-icon { color:var(--tg-teal); }
     .contact-card h2 { font-size:1.15rem; font-weight:800; }
     .contact-card p { color:var(--tg-muted); }
     .contact-card a { color:var(--tg-teal); font-weight:700; text-decoration:none; }
-    .contact-cta { padding:2rem; border-radius:1rem; color:#fff; background:var(--tg-teal); }
-    .contact-cta h2 { font-weight:800; letter-spacing:-.04em; }
-    .btn-lime { color:#20333a; background:var(--tg-lime); border-color:var(--tg-lime); font-weight:700; }
-    .btn-lime:hover { color:#20333a; background:#c9e65c; border-color:#c9e65c; }
     footer { padding:3.25rem 0 1.5rem; color:#d5e1e3; background:#142c38; }
     footer .footer-brand { color:#fff; font-size:1.35rem; font-weight:800; letter-spacing:-.05em; }
     footer p,footer a { color:#b9c9cc; }
@@ -76,18 +78,65 @@
       </div>
     </header>
 
-    <!-- Canales de contacto -->
+    <!-- Formulario y datos de contacto -->
     <section class="contact-section" aria-labelledby="contactWays">
       <div class="container">
-        <div class="mb-4 mb-lg-5"><span class="text-uppercase fw-bold small" style="color:var(--tg-teal);letter-spacing:.14em">Contacto TravelGo</span><h2 class="h2 fw-bold mt-2 mb-2" id="contactWays">¿Cómo podemos ayudarte?</h2><p class="text-secondary mb-0">Elige el medio que te resulte más cómodo para comunicarte con nosotros.</p></div>
-        <div class="row g-4">
-          <div class="col-12 col-md-4"><article class="contact-card"><span class="contact-icon"><i class="bi bi-envelope"></i></span><h2>Correo electrónico</h2><p>Escríbenos tus dudas o cuéntanos qué viaje estás planeando.</p><a href="mailto:hola@travelgo.mx">hola@travelgo.mx <i class="bi bi-arrow-up-right ms-1"></i></a></article></div>
-          <div class="col-12 col-md-4"><article class="contact-card"><span class="contact-icon"><i class="bi bi-telephone"></i></span><h2>Llámanos</h2><p>Estamos disponibles para orientarte sobre destinos y paquetes.</p><a href="tel:+525555501234">+52 55 5550 1234 <i class="bi bi-arrow-up-right ms-1"></i></a></article></div>
-          <div class="col-12 col-md-4"><article class="contact-card"><span class="contact-icon"><i class="bi bi-geo-alt"></i></span><h2>Visítanos</h2><p>Con gusto te atendemos en nuestra oficina en:</p><strong>Ciudad de México, México</strong></article></div>
+        <div class="mb-4 mb-lg-5"><span class="text-uppercase fw-bold small" style="color:var(--tg-teal);letter-spacing:.14em">Contacto TravelGo</span><h2 class="h2 fw-bold mt-2 mb-2" id="contactWays">Envíanos un mensaje</h2><p class="text-secondary mb-0">Completa el formulario y nos pondremos en contacto contigo.</p></div>
+        <div id="contactAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert" aria-live="polite">
+          <strong>¡Mensaje enviado!</strong> Gracias por contactar a TravelGo. Recibimos tu solicitud.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar alerta"></button>
         </div>
-        <div class="contact-cta mt-4 mt-lg-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-          <div><h2 class="h4 mb-1">¿Ya tienes un destino en mente?</h2><p class="mb-0 text-white-50">Consulta nuestras opciones y empieza a organizarlo.</p></div>
-          <a class="btn btn-lime rounded-pill px-4" href="destinos.html">Explorar destinos <i class="bi bi-arrow-up-right ms-2"></i></a>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <div class="contact-form-card">
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="contactName">Nombre completo <span class="text-danger">*</span></label>
+                    <input class="form-control" id="contactName" name="nombre" type="text" autocomplete="name" placeholder="Ej. Ana López García" required>
+                    <div class="invalid-feedback">Escribe tu nombre completo.</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="contactEmail">Correo electrónico <span class="text-danger">*</span></label>
+                    <input class="form-control" id="contactEmail" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+                    <div class="invalid-feedback">Escribe un correo electrónico válido.</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="contactPhone">Teléfono <span class="text-danger">*</span></label>
+                    <input class="form-control" id="contactPhone" name="telefono" type="tel" autocomplete="tel" placeholder="+52 55 1234 5678" pattern="[+0-9()\s-]{8,20}" required>
+                    <div class="invalid-feedback">Escribe un teléfono válido.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contactSubject">Asunto <span class="text-danger">*</span></label>
+                    <input class="form-control" id="contactSubject" name="asunto" type="text" placeholder="¿En qué podemos ayudarte?" required>
+                    <div class="invalid-feedback">Escribe el asunto de tu mensaje.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contactMessage">Mensaje <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="contactMessage" name="mensaje" rows="5" minlength="10" placeholder="Cuéntanos un poco más sobre tu consulta..." required></textarea>
+                    <div class="invalid-feedback">Escribe un mensaje de al menos 10 caracteres.</div>
+                  </div>
+                  <div class="col-12"><button class="btn btn-teal btn-lg w-100" type="submit"><i class="bi bi-send me-2"></i>Enviar mensaje</button></div>
+                </div>
+                <p class="small text-secondary text-center mt-3 mb-0">Los campos marcados con * son obligatorios.</p>
+              </form>
+            </div>
+          </div>
+          <aside class="col-12 col-lg-5" aria-labelledby="agencyInfoTitle">
+            <div class="contact-card">
+              <span class="contact-icon"><i class="bi bi-compass"></i></span>
+              <h2 id="agencyInfoTitle">TravelGo, Agencia de viajes</h2>
+              <p>Estamos listos para ayudarte a planear una experiencia a tu medida.</p>
+              <div class="d-grid gap-3 mt-4">
+                <div class="d-flex gap-3"><i class="bi bi-envelope contact-info-icon"></i><div><div class="fw-bold">Correo</div><a href="mailto:hola@travelgo.mx">hola@travelgo.mx</a></div></div>
+                <div class="d-flex gap-3"><i class="bi bi-telephone contact-info-icon"></i><div><div class="fw-bold">Teléfono</div><a href="tel:+525555501234">+52 55 5550 1234</a></div></div>
+                <div class="d-flex gap-3"><i class="bi bi-geo-alt contact-info-icon"></i><div><div class="fw-bold">Oficina</div><span>Av. Paseo de la Reforma 250<br>Juárez, Ciudad de México</span></div></div>
+                <div class="d-flex gap-3"><i class="bi bi-clock contact-info-icon"></i><div><div class="fw-bold">Horario de atención</div><span>Lunes a viernes, 9:00 a 18:00<br>Sábados, 10:00 a 14:00</span></div></div>
+              </div>
+              <hr class="my-4">
+              <p class="small mb-0"><i class="bi bi-info-circle me-1"></i>Este formulario muestra una confirmación de demostración y no guarda datos en una base de datos.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

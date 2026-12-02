@@ -96,3 +96,24 @@
 
   syncTripMode();
 })();
+
+// Validación y confirmación del formulario de contacto.
+(() => {
+  const form = document.querySelector('#contactForm');
+  if (!form) return;
+
+  const alertBox = document.querySelector('#contactAlert');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    form.classList.add('was-validated');
+
+    if (!form.checkValidity()) {
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
+
+    // Confirma el envío localmente; no envía ni almacena la información.
+    alertBox.classList.remove('d-none');
+    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
