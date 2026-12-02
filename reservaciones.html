@@ -39,6 +39,8 @@
     .summary-label { color:var(--tg-muted); }
     .summary-total { margin-top:.6rem; padding-top:1rem; border-top:1px solid #dce5e4; color:var(--tg-teal); font-size:1.55rem; font-weight:850; }
     .summary-hint { color:var(--tg-muted); font-size:.82rem; }
+    .summary-included li { display:flex; align-items:flex-start; gap:.55rem; margin-top:.55rem; color:#536873; font-size:.88rem; }
+    .summary-included i { color:var(--tg-teal); }
     .btn-teal { color:#fff; background:var(--tg-teal); border-color:var(--tg-teal); }
     .btn-teal:hover { color:#fff; background:#06686c; border-color:#06686c; }
     footer { padding:2.25rem 0; color:#c4d2d5; background:#142c38; }
@@ -121,13 +123,13 @@
                     <label class="form-label" for="paquete">Paquete turístico <span class="text-danger">*</span></label>
                     <select class="form-select" id="paquete" name="paquete" required>
                       <option value="" data-price="0">Selecciona un paquete</option>
-                      <option value="Cancún Paradise" data-price="17697">Cancún Paradise — Cancún · $17,697 MXN por persona</option>
-                      <option value="Escapada al Caribe" data-price="14500">Escapada al Caribe — Caribe mexicano · $14,500 MXN por persona</option>
-                      <option value="Los Cabos Escape" data-price="9588">Los Cabos Escape — Los Cabos · $9,588 MXN por persona</option>
-                      <option value="París romántico" data-price="52500">París romántico — París · $52,500 MXN por persona</option>
-                      <option value="Japón esencial" data-price="46276">Japón esencial — Tokio y Kioto · $46,276 MXN por persona</option>
-                      <option value="Nueva York City Break" data-price="25648">Nueva York City Break — Nueva York · $25,648 MXN por persona</option>
-                      <option value="Roma y Toscana" data-price="19804">Roma y Toscana — Roma · $19,804 MXN por persona</option>
+                      <option value="Cancún Paradise" data-price="17697" data-includes="Hospedaje 4 noches|Vuelo redondo desde CDMX|Traslado aeropuerto–hotel|Desayuno diario">Cancún Paradise — Cancún · $17,697 MXN por persona</option>
+                      <option value="Escapada al Caribe" data-price="14500" data-includes="Hospedaje 5 noches|Vuelo redondo desde CDMX|Traslado aeropuerto–hotel|Desayuno diario">Escapada al Caribe — Caribe mexicano · $14,500 MXN por persona</option>
+                      <option value="Los Cabos Escape" data-price="9588" data-includes="Hospedaje 4 noches|Vuelo redondo desde CDMX|Traslado aeropuerto–hotel|Desayuno incluido">Los Cabos Escape — Los Cabos · $9,588 MXN por persona</option>
+                      <option value="París romántico" data-price="52500" data-includes="Hospedaje 6 noches|Vuelo redondo desde CDMX|Desayuno continental|Recorrido panorámico guiado">París romántico — París · $52,500 MXN por persona</option>
+                      <option value="Japón esencial" data-price="46276" data-includes="Hospedaje 10 noches|Vuelo redondo desde México|Traslado aeropuerto–hotel|Visitas guiadas en Tokio y Kioto">Japón esencial — Tokio y Kioto · $46,276 MXN por persona</option>
+                      <option value="Nueva York City Break" data-price="25648" data-includes="Hospedaje 5 noches|Vuelo redondo desde CDMX|Traslado aeropuerto–hotel|Desayuno diario">Nueva York City Break — Nueva York · $25,648 MXN por persona</option>
+                      <option value="Roma y Toscana" data-price="19804" data-includes="Hospedaje 7 noches|Traslados entre ciudades|Desayuno diario|Visita guiada en Roma">Roma y Toscana — Roma · $19,804 MXN por persona</option>
                     </select>
                     <div class="invalid-feedback">Selecciona el paquete que deseas reservar.</div>
                   </div>
@@ -179,6 +181,10 @@
                 <div class="summary-line"><span class="summary-label">Personas</span><strong id="summaryPeople">1</strong></div>
                 <div class="summary-line"><span class="summary-label" id="summaryUnitLabel">Precio por persona</span><strong id="summaryUnit">$0</strong></div>
                 <div class="d-flex justify-content-between align-items-end summary-total"><span id="summaryTotalLabel">Total estimado</span><span id="summaryTotal">$0 MXN</span></div>
+                <div id="summaryIncludedSection" class="mt-4 d-none">
+                  <h3 class="h6 fw-bold mb-2">Este paquete incluye</h3>
+                  <ul id="summaryIncludedList" class="summary-included list-unstyled mb-0"></ul>
+                </div>
                 <p class="summary-hint mt-3 mb-0">Los importes son estimados y pueden cambiar según fecha, disponibilidad y servicios. En la modalidad de destino se calcula solo el vuelo redondo; no incluye hospedaje.</p>
               </div>
             </aside>

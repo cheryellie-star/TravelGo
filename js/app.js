@@ -92,6 +92,23 @@
     byId('summaryPeople').textContent = String(people);
     byId('summaryUnit').textContent = currency.format(unitPrice);
     byId('summaryTotal').textContent = currency.format(unitPrice * people);
+
+    const includedSection = byId('summaryIncludedSection');
+    const includedList = byId('summaryIncludedList');
+    includedList.replaceChildren();
+    const includedServices = !isFlightOnly && selectedName
+      ? (selectedOption.dataset.includes || '').split('|').filter(Boolean)
+      : [];
+    includedServices.forEach((service) => {
+      const item = document.createElement('li');
+      const icon = document.createElement('i');
+      icon.className = 'bi bi-check-circle-fill';
+      const text = document.createElement('span');
+      text.textContent = service;
+      item.append(icon, text);
+      includedList.append(item);
+    });
+    includedSection.classList.toggle('d-none', includedServices.length === 0);
   }
 
   form.addEventListener('input', updateSummary);
