@@ -82,6 +82,15 @@
               <form id="reservationForm" novalidate>
                 <div class="row g-3">
                   <div class="col-12">
+                    <fieldset>
+                      <legend class="form-label mb-2">¿Qué tipo de viaje quieres reservar? <span class="text-danger">*</span></legend>
+                      <div class="d-flex flex-column flex-sm-row gap-2">
+                        <div class="form-check border rounded-3 bg-light px-5 py-3 flex-fill"><input class="form-check-input" id="tripTypePackage" type="radio" name="tipoViaje" value="paquete" checked><label class="form-check-label fw-semibold" for="tripTypePackage">Paquete turístico</label></div>
+                        <div class="form-check border rounded-3 bg-light px-5 py-3 flex-fill"><input class="form-check-input" id="tripTypeFlight" type="radio" name="tipoViaje" value="vuelo"><label class="form-check-label fw-semibold" for="tripTypeFlight">Viaje por destino (solo vuelo)</label></div>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="col-12">
                     <label class="form-label" for="nombre">Nombre completo <span class="text-danger">*</span></label>
                     <input class="form-control" id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Ana López García" required>
                     <div class="invalid-feedback">Escribe tu nombre completo.</div>
@@ -96,7 +105,7 @@
                     <input class="form-control" id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+52 55 1234 5678" pattern="[+0-9()\s-]{8,20}" required>
                     <div class="invalid-feedback">Escribe un teléfono válido de 8 a 20 caracteres.</div>
                   </div>
-                  <div class="col-12">
+                  <div class="col-12" id="packageFieldGroup">
                     <label class="form-label" for="paquete">Paquete turístico <span class="text-danger">*</span></label>
                     <select class="form-select" id="paquete" name="paquete" required>
                       <option value="" data-price="0">Selecciona un paquete</option>
@@ -108,6 +117,26 @@
                       <option value="Roma y Toscana" data-price="19804">Roma y Toscana — Roma · $19,804 MXN por persona</option>
                     </select>
                     <div class="invalid-feedback">Selecciona el paquete que deseas reservar.</div>
+                  </div>
+                  <div class="col-12 d-none" id="destinationFieldGroup">
+                    <label class="form-label" for="destino">Destino <span class="text-danger">*</span></label>
+                    <select class="form-select" id="destino" name="destino" disabled>
+                      <option value="" data-price="0">Selecciona un destino</option>
+                      <option value="Cancún" data-price="3200">Cancún, México — Playa · Vuelo redondo estimado $3,200 MXN</option>
+                      <option value="Los Cabos" data-price="8029">Los Cabos, México — Playa · Vuelo redondo promedio $8,029 MXN</option>
+                      <option value="París" data-price="21463">París, Francia — Ciudad · Vuelo redondo promedio $21,463 MXN</option>
+                      <option value="Tokio" data-price="31214">Tokio, Japón — Ciudad · Vuelo redondo promedio $31,214 MXN</option>
+                      <option value="Nueva York" data-price="9210">Nueva York, Estados Unidos — Ciudad · Vuelo redondo promedio $9,210 MXN</option>
+                      <option value="Roma" data-price="21501">Roma, Italia — Cultural · Vuelo redondo estimado $21,501 MXN</option>
+                      <option value="Bali" data-price="27478">Bali, Indonesia — Playa · Vuelo redondo promedio $27,478 MXN</option>
+                      <option value="Madrid" data-price="15963">Madrid, España — Cultural · Vuelo redondo estimado $15,963 MXN</option>
+                      <option value="Santorini" data-price="24000">Santorini, Grecia — Playa · Vuelo redondo estimado $24,000 MXN</option>
+                      <option value="Kioto" data-price="32500">Kioto, Japón — Cultural · Vuelo redondo estimado $32,500 MXN</option>
+                      <option value="Safari en Kenia" data-price="25223">Safari en Kenia — Kenia · Aventura · Vuelo redondo promedio $25,223 MXN</option>
+                    </select>
+                    <div class="invalid-feedback">Selecciona uno de los destinos disponibles.</div>
+                    <div class="form-text">Tarifa aérea redonda estimada desde Ciudad de México. No incluye hospedaje ni actividades.</div>
+                    <div class="form-text">Referencias de tarifa redonda promedio observada: <a href="https://www.kayak.com.mx/vuelos/Ciudad-de-Mexico-Juarez-y-otros-aeropuertos-MEX/Paris-PAR" target="_blank" rel="noopener">París</a>, <a href="https://www.kayak.com.mx/vuelos/Ciudad-de-Mexico-Juarez-y-otros-aeropuertos-MEX/Tokio-TYO" target="_blank" rel="noopener">Tokio</a>, <a href="https://www.kayak.com.mx/vuelos/Ciudad-de-Mexico-Juarez-y-otros-aeropuertos-MEX/Denpasar-Aeropuerto-Internacional-Ngurah-Rai-DPS" target="_blank" rel="noopener">Bali</a>, <a href="https://www.kayak.com.mx/vuelos/Ciudad-de-Mexico-Juarez-y-otros-aeropuertos-MEX/Nairobi-Aeropuerto-Internacional-Jomo-Kenyatta-NBO" target="_blank" rel="noopener">Nairobi</a>, <a href="https://www.kayak.com.mx/vuelos/Ciudad-de-Mexico-Juarez-y-otros-aeropuertos-MEX/Nueva-York-NYC" target="_blank" rel="noopener">Nueva York</a> y <a href="https://www.kayak.com.mx/vuelos/Ciudad-de-Mexico-Juarez-y-otros-aeropuertos-MEX/Los-Cabos-zzKPG" target="_blank" rel="noopener">Los Cabos</a>. Las demás son referencias estimadas por ciudad o aeropuerto cercano. Tarifas consultadas como orientación, sujetas a fecha y disponibilidad.</div>
                   </div>
                   <div class="col-12 col-md-6">
                     <label class="form-label" for="fecha">Fecha de viaje <span class="text-danger">*</span></label>
@@ -133,12 +162,12 @@
                 <div class="summary-line"><span class="summary-label">Viajero</span><strong id="summaryName">—</strong></div>
                 <div class="summary-line"><span class="summary-label">Correo</span><strong id="summaryEmail">—</strong></div>
                 <div class="summary-line"><span class="summary-label">Teléfono</span><strong id="summaryPhone">—</strong></div>
-                <div class="summary-line"><span class="summary-label">Paquete</span><strong id="summaryPackage">Sin seleccionar</strong></div>
+                <div class="summary-line"><span class="summary-label" id="summaryTripLabel">Paquete</span><strong id="summaryPackage">Sin seleccionar</strong></div>
                 <div class="summary-line"><span class="summary-label">Fecha</span><strong id="summaryDate">—</strong></div>
                 <div class="summary-line"><span class="summary-label">Personas</span><strong id="summaryPeople">1</strong></div>
-                <div class="summary-line"><span class="summary-label">Precio por persona</span><strong id="summaryUnit">$0</strong></div>
-                <div class="d-flex justify-content-between align-items-end summary-total"><span>Total estimado</span><span id="summaryTotal">$0 MXN</span></div>
-                <p class="summary-hint mt-3 mb-0">El importe es orientativo y puede cambiar al confirmar fechas, disponibilidad y servicios.</p>
+                <div class="summary-line"><span class="summary-label" id="summaryUnitLabel">Precio por persona</span><strong id="summaryUnit">$0</strong></div>
+                <div class="d-flex justify-content-between align-items-end summary-total"><span id="summaryTotalLabel">Total estimado</span><span id="summaryTotal">$0 MXN</span></div>
+                <p class="summary-hint mt-3 mb-0">Los importes son estimados y pueden cambiar según fecha, disponibilidad y servicios. En la modalidad de destino se calcula solo el vuelo redondo; no incluye hospedaje.</p>
               </div>
             </aside>
           </div>

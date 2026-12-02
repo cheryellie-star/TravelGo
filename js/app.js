@@ -6,6 +6,11 @@
   if (!form) return;
 
   const packageField = document.querySelector('#paquete');
+  const destinationField = document.querySelector('#destino');
+  const packageGroup = document.querySelector('#packageFieldGroup');
+  const destinationGroup = document.querySelector('#destinationFieldGroup');
+  const packageMode = document.querySelector('#tripTypePackage');
+  const flightMode = document.querySelector('#tripTypeFlight');
   const dateField = document.querySelector('#fecha');
   const peopleField = document.querySelector('#personas');
   const alertBox = document.querySelector('#bookingAlert');
@@ -30,18 +35,37 @@
     if (matchingOption) packageField.value = matchingOption.value;
   }
 
+  function syncTripMode() {
+    const isFlightOnly = flightMode.checked;
+    packageGroup.classList.toggle('d-none', isFlightOnly);
+    destinationGroup.classList.toggle('d-none', !isFlightOnly);
+    packageField.disabled = isFlightOnly;
+    packageField.required = !isFlightOnly;
+    destinationField.disabled = !isFlightOnly;
+    destinationField.required = isFlightOnly;
+    byId('summaryTripLabel').textContent = isFlightOnly ? 'Destino' : 'Paquete';
+    byId('summaryUnitLabel').textContent = isFlightOnly
+      ? 'Vuelo redondo por persona'
+      : 'Precio por persona';
+    byId('summaryTotalLabel').textContent = isFlightOnly
+      ? 'Total de vuelos estimado'
+      : 'Total estimado';
+    updateSummary();
+  }
+
   function updateSummary() {
-    const selectedOption = packageField.selectedOptions[0];
+    const isFlightOnly = flightMode.checked;
+    const selectedOption = (isFlightOnly ? destinationField : packageField).selectedOptions[0];
     const unitPrice = Number(selectedOption?.dataset.price || 0);
     const people = Math.max(1, Number.parseInt(peopleField.value, 10) || 1);
-    const packageName = selectedOption?.value || '';
+    const selectedName = selectedOption?.value || '';
     const rawDate = dateField.value;
     const parsedDate = rawDate ? new Date(`${rawDate}T00:00:00`) : null;
 
     byId('summaryName').textContent = document.querySelector('#nombre').value.trim() || '—';
     byId('summaryEmail').textContent = document.querySelector('#correo').value.trim() || '—';
     byId('summaryPhone').textContent = document.querySelector('#telefono').value.trim() || '—';
-    byId('summaryPackage').textContent = packageName || 'Sin seleccionar';
+    byId('summaryPackage').textContent = selectedName || (isFlightOnly ? 'Sin seleccionar' : 'Sin seleccionar');
     byId('summaryDate').textContent = parsedDate
       ? new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(parsedDate)
       : '—';
@@ -52,6 +76,8 @@
 
   form.addEventListener('input', updateSummary);
   form.addEventListener('change', updateSummary);
+  packageMode.addEventListener('change', syncTripMode);
+  flightMode.addEventListener('change', syncTripMode);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -68,5 +94,5 @@
     alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  updateSummary();
+  syncTripMode();
 })();
