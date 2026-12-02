@@ -3,14 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inicio | TravelGo</title>
+  <meta name="description" content="Descubre destinos y paquetes de viaje con TravelGo. Tu próxima aventura comienza aquí.">
+  <title>TravelGo | Viajes que inspiran</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/estilos.css" rel="stylesheet">
+  <style>
+    :root { --tg-ink: #172d3b; --tg-muted: #687985; --tg-teal: #087e83; --tg-lime: #d7f36a; --tg-paper: #f5f8f7; }
+    body { color: var(--tg-ink); font-family: 'DM Sans', sans-serif; background: #fff; }
+    h1, h2, h3, .brand-name { font-family: 'Manrope', sans-serif; }
+    .navbar { --bs-navbar-padding-y: .95rem; background: rgba(255,255,255,.97); }
+    .brand-mark { display:inline-grid; place-items:center; width:2.1rem; height:2.1rem; margin-right:.55rem; border-radius:50% 50% 50% 12%; background:var(--tg-teal); color:#fff; transform:rotate(-12deg); }
+    .brand-mark i { transform:rotate(12deg); }
+    .navbar-brand { color:var(--tg-ink); font-weight:800; letter-spacing:-.06em; }
+    .nav-link { color:#4e626f; font-size:.94rem; font-weight:600; }
+    .nav-link:hover, .nav-link.active { color:var(--tg-teal); }
+    .btn-teal { color:#fff; background:var(--tg-teal); border-color:var(--tg-teal); }
+    .btn-teal:hover { color:#fff; background:#06686c; border-color:#06686c; }
+    .hero { position:relative; min-height:610px; display:flex; align-items:center; overflow:hidden; color:#fff; background: #31515e url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85') center 54%/cover no-repeat; }
+    .hero::before { position:absolute; inset:0; content:''; background:linear-gradient(90deg,rgba(10,32,43,.78) 0%,rgba(12,35,45,.5) 52%,rgba(12,35,45,.08) 100%); }
+    .hero-content { position:relative; z-index:1; padding-top:4.5rem; padding-bottom:6.5rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:.55rem; color:var(--tg-lime); font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .hero h1 { max-width:760px; margin:1rem 0 1.1rem; font-size:clamp(2.6rem,6vw,5.2rem); font-weight:800; letter-spacing:-.065em; line-height:1.04; }
+    .hero-copy { max-width:540px; color:rgba(255,255,255,.86); font-size:1.1rem; line-height:1.75; }
+    .btn-lime { color:#20333a; background:var(--tg-lime); border-color:var(--tg-lime); font-weight:700; }
+    .btn-lime:hover { color:#20333a; background:#c9e65c; border-color:#c9e65c; }
+    .search-wrap { position:relative; z-index:2; margin-top:-48px; }
+    .search-panel { padding:1.35rem; border:1px solid rgba(23,45,59,.06); border-radius:1.15rem; background:#fff; box-shadow:0 18px 55px rgba(23,45,59,.13); }
+    .search-label { display:block; margin-bottom:.45rem; color:var(--tg-muted); font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+    .search-panel .form-control, .search-panel .form-select { min-height:48px; border-color:#e2e9e7; color:var(--tg-ink); }
+    .search-panel .form-control:focus, .search-panel .form-select:focus { border-color:#73b8b5; box-shadow:0 0 0 .2rem rgba(8,126,131,.12); }
+    .section-space { padding:5.5rem 0; }
+    .section-kicker { color:var(--tg-teal); font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .section-title { margin:.55rem 0 .65rem; font-size:clamp(1.9rem,3.4vw,2.75rem); font-weight:800; letter-spacing:-.055em; }
+    .section-subtitle { color:var(--tg-muted); }
+    .destination-card, .package-card { overflow:hidden; border:0; border-radius:1rem; background:#fff; box-shadow:0 8px 30px rgba(24,48,59,.08); transition:transform .2s ease,box-shadow .2s ease; }
+    .destination-card:hover, .package-card:hover { transform:translateY(-5px); box-shadow:0 14px 36px rgba(24,48,59,.13); }
+    .destination-img { height:245px; object-fit:cover; }
+    .destination-card .card-body { padding:1.15rem 1.2rem 1.25rem; }
+    .destination-card h3 { margin:0; font-size:1.12rem; font-weight:800; }
+    .destination-meta { color:var(--tg-muted); font-size:.88rem; }
+    .destination-arrow { display:grid; place-items:center; width:2.25rem; height:2.25rem; border-radius:50%; color:var(--tg-teal); background:#e8f5f2; }
+    .packages-section { background:var(--tg-paper); }
+    .package-img { height:220px; object-fit:cover; }
+    .package-card .card-body { padding:1.3rem; }
+    .package-tag { padding:.35rem .65rem; border-radius:50rem; color:var(--tg-teal); background:#e6f4f0; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+    .package-card h3 { margin:.95rem 0 .55rem; font-size:1.24rem; font-weight:800; }
+    .package-card p { color:var(--tg-muted); font-size:.92rem; }
+    .package-price { color:var(--tg-teal); font-size:1.15rem; font-weight:800; }
+    footer { padding:3.25rem 0 1.5rem; color:#d5e1e3; background:#142c38; }
+    footer .footer-brand { color:#fff; font-size:1.35rem; font-weight:800; letter-spacing:-.05em; }
+    footer p, footer a { color:#b9c9cc; }
+    footer a { text-decoration:none; }
+    footer a:hover { color:#fff; }
+    .footer-bottom { margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,.13); color:#9fb2b7; font-size:.85rem; }
+    @media (max-width: 767.98px) { .hero { min-height:590px; background-position:58% center; } .hero::before { background:linear-gradient(90deg,rgba(10,32,43,.78),rgba(12,35,45,.42)); } .hero-content { padding-top:3rem; padding-bottom:5.5rem; } .hero-copy { font-size:1rem; } .search-wrap { margin-top:-36px; } .section-space { padding:4rem 0; } .destination-img { height:220px; } }
+  </style>
 </head>
 <body>
+  <!-- Navegación principal -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand brand-name d-flex align-items-center" href="index.html"><span class="brand-mark"><i class="bi bi-compass-fill"></i></span>TravelGo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+          <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes</a></li>
+          <li class="nav-item"><a class="nav-link" href="reservaciones.html">Reservaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-teal rounded-pill px-4" href="reservaciones.html">Planear un viaje</a>
+      </div>
+    </div>
+  </nav>
+
   <main>
-    <h1>TravelGo</h1>
+    <!-- Banner principal -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="container hero-content">
+        <span class="eyebrow"><i class="bi bi-sun"></i> Tu próxima aventura empieza aquí</span>
+        <h1 id="titulo-principal">Descubre el mundo,<br>vive nuevas experiencias</h1>
+        <p class="hero-copy">Hay lugares que se quedan contigo para siempre. Encuentra ese destino que llevas tiempo imaginando y comienza a planearlo hoy.</p>
+        <a class="btn btn-lime btn-lg rounded-pill px-4 mt-3" href="destinos.html">Explorar destinos <i class="bi bi-arrow-up-right ms-2"></i></a>
+      </div>
+    </section>
+
+    <!-- Buscador visual de viajes -->
+    <section class="search-wrap" aria-label="Buscar viajes">
+      <div class="container">
+        <form class="search-panel" action="destinos.html" method="get">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-6 col-lg-4">
+              <label class="search-label" for="destino"><i class="bi bi-geo-alt me-1"></i> ¿A dónde quieres ir?</label>
+              <input class="form-control" id="destino" name="destino" type="search" placeholder="Ciudad o destino">
+            </div>
+            <div class="col-6 col-md-3 col-lg-3">
+              <label class="search-label" for="fecha"><i class="bi bi-calendar3 me-1"></i> Fecha de salida</label>
+              <input class="form-control" id="fecha" name="fecha" type="date">
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+              <label class="search-label" for="viajeros"><i class="bi bi-people me-1"></i> Viajeros</label>
+              <select class="form-select" id="viajeros" name="viajeros"><option value="1">1 viajero</option><option value="2" selected>2 viajeros</option><option value="3">3 viajeros</option><option value="4">4 viajeros</option></select>
+            </div>
+            <div class="col-12 col-lg-3 d-grid"><button class="btn btn-teal btn-lg" type="submit"><i class="bi bi-search me-2"></i>Buscar viajes</button></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Destinos populares -->
+    <section class="section-space" aria-labelledby="titulo-destinos">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 mb-lg-5">
+          <div><span class="section-kicker">Lugares para soñar</span><h2 class="section-title" id="titulo-destinos">Destinos populares</h2><p class="section-subtitle mb-0">Ideas para tu próxima escapada, elegidas para inspirarte.</p></div>
+          <a class="link-success fw-bold text-decoration-none" href="destinos.html">Ver todos los destinos <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card h-100"><img class="destination-img" src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" alt="Torre Eiffel y arquitectura parisina" loading="lazy"><div class="card-body d-flex justify-content-between align-items-center"><div><h3>París</h3><span class="destination-meta"><i class="bi bi-geo-alt me-1"></i>Francia</span></div><span class="destination-arrow"><i class="bi bi-arrow-up-right"></i></span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card h-100"><img class="destination-img" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80" alt="Casas blancas junto al mar en Santorini" loading="lazy"><div class="card-body d-flex justify-content-between align-items-center"><div><h3>Santorini</h3><span class="destination-meta"><i class="bi bi-geo-alt me-1"></i>Grecia</span></div><span class="destination-arrow"><i class="bi bi-arrow-up-right"></i></span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card h-100"><img class="destination-img" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="Calle tradicional de Kioto, Japón" loading="lazy"><div class="card-body d-flex justify-content-between align-items-center"><div><h3>Kioto</h3><span class="destination-meta"><i class="bi bi-geo-alt me-1"></i>Japón</span></div><span class="destination-arrow"><i class="bi bi-arrow-up-right"></i></span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card h-100"><img class="destination-img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80" alt="Safari en la sabana africana" loading="lazy"><div class="card-body d-flex justify-content-between align-items-center"><div><h3>Safari en Kenia</h3><span class="destination-meta"><i class="bi bi-geo-alt me-1"></i>África</span></div><span class="destination-arrow"><i class="bi bi-arrow-up-right"></i></span></div></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paquetes destacados -->
+    <section class="section-space packages-section" aria-labelledby="titulo-paquetes">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 mb-lg-5">
+          <div><span class="section-kicker">Viaja a tu manera</span><h2 class="section-title" id="titulo-paquetes">Paquetes destacados</h2><p class="section-subtitle mb-0">Experiencias pensadas para disfrutar cada momento.</p></div>
+          <a class="link-success fw-bold text-decoration-none" href="paquetes.html">Explorar paquetes <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Vista de París al atardecer" loading="lazy"><div class="card-body"><span class="package-tag">Cultura y ciudad</span><h3>París romántico</h3><p>5 días para perderte entre museos, cafés y calles llenas de historia.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $18,900 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete París romántico"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
+          <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" alt="Playa tropical de aguas turquesa" loading="lazy"><div class="card-body"><span class="package-tag">Sol y descanso</span><h3>Escapada al Caribe</h3><p>6 días de mar, sabor local y tiempo para desconectar de la rutina.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $14,500 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete Escapada al Caribe"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
+          <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=900&q=80" alt="Monte Fuji y paisaje japonés" loading="lazy"><div class="card-body"><span class="package-tag">Aventura y tradición</span><h3>Japón esencial</h3><p>10 días entre templos, gastronomía y el ritmo vibrante de Tokio.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $32,800 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete Japón esencial"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5"><a class="footer-brand text-decoration-none" href="index.html"><i class="bi bi-compass-fill me-2"></i>TravelGo</a><p class="mt-3 mb-0">Creamos viajes para acercarte a lugares, culturas y momentos que recordarás toda la vida.</p></div>
+        <div class="col-6 col-md-3"><h2 class="h6 text-white fw-bold">Explora</h2><ul class="list-unstyled d-grid gap-2"><li><a href="destinos.html">Destinos</a></li><li><a href="paquetes.html">Paquetes</a></li><li><a href="reservaciones.html">Reservaciones</a></li></ul></div>
+        <div class="col-6 col-md-4"><h2 class="h6 text-white fw-bold">Contáctanos</h2><ul class="list-unstyled d-grid gap-2"><li><a href="mailto:hola@travelgo.mx"><i class="bi bi-envelope me-2"></i>hola@travelgo.mx</a></li><li><a href="tel:+525555501234"><i class="bi bi-telephone me-2"></i>+52 55 5550 1234</a></li><li><span><i class="bi bi-geo-alt me-2"></i>Ciudad de México, México</span></li></ul></div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between gap-2"><span>© 2026 TravelGo. Agencia de viajes ficticia.</span><span>Viaja lejos, vuelve con historias.</span></div>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/app.js"></script>
 </body>
