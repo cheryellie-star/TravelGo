@@ -1,2 +1,72 @@
-// JavaScript de TravelGo.
 'use strict';
+
+// Interacciones del formulario de reservaciones.
+(() => {
+  const form = document.querySelector('#reservationForm');
+  if (!form) return;
+
+  const packageField = document.querySelector('#paquete');
+  const dateField = document.querySelector('#fecha');
+  const peopleField = document.querySelector('#personas');
+  const alertBox = document.querySelector('#bookingAlert');
+  const byId = (id) => document.getElementById(id);
+  const currency = new Intl.NumberFormat('es-MX', {
+    style: 'currency',
+    currency: 'MXN',
+    maximumFractionDigits: 0
+  });
+
+  // Evita permitir fechas anteriores al día local actual.
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateField.min = today.toISOString().slice(0, 10);
+
+  // Preselecciona el paquete enviado por los enlaces del catálogo.
+  const requestedPackage = new URLSearchParams(window.location.search).get('paquete');
+  if (requestedPackage) {
+    const matchingOption = Array.from(packageField.options).find(
+      (option) => option.value.toLocaleLowerCase('es-MX') === requestedPackage.trim().toLocaleLowerCase('es-MX')
+    );
+    if (matchingOption) packageField.value = matchingOption.value;
+  }
+
+  function updateSummary() {
+    const selectedOption = packageField.selectedOptions[0];
+    const unitPrice = Number(selectedOption?.dataset.price || 0);
+    const people = Math.max(1, Number.parseInt(peopleField.value, 10) || 1);
+    const packageName = selectedOption?.value || '';
+    const rawDate = dateField.value;
+    const parsedDate = rawDate ? new Date(`${rawDate}T00:00:00`) : null;
+
+    byId('summaryName').textContent = document.querySelector('#nombre').value.trim() || '—';
+    byId('summaryEmail').textContent = document.querySelector('#correo').value.trim() || '—';
+    byId('summaryPhone').textContent = document.querySelector('#telefono').value.trim() || '—';
+    byId('summaryPackage').textContent = packageName || 'Sin seleccionar';
+    byId('summaryDate').textContent = parsedDate
+      ? new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(parsedDate)
+      : '—';
+    byId('summaryPeople').textContent = String(people);
+    byId('summaryUnit').textContent = currency.format(unitPrice);
+    byId('summaryTotal').textContent = currency.format(unitPrice * people);
+  }
+
+  form.addEventListener('input', updateSummary);
+  form.addEventListener('change', updateSummary);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    form.classList.add('was-validated');
+    updateSummary();
+
+    if (!form.checkValidity()) {
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
+
+    // Simula el envío y confirma con una alerta de Bootstrap; no persiste datos.
+    alertBox.classList.remove('d-none');
+    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  updateSummary();
+})();
