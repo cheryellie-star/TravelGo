@@ -3,14 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora el catálogo de destinos TravelGo: playas, grandes ciudades y lugares culturales.">
   <title>Destinos | TravelGo</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/estilos.css" rel="stylesheet">
+  <style>
+    :root { --tg-ink:#172d3b; --tg-muted:#687985; --tg-teal:#087e83; --tg-paper:#f5f8f7; }
+    body { color:var(--tg-ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .navbar { --bs-navbar-padding-y:.9rem; background:#fff; }
+    .navbar-brand { color:var(--tg-ink); font-weight:800; letter-spacing:-.05em; }
+    .brand-mark { display:inline-grid; place-items:center; width:2rem; height:2rem; margin-right:.5rem; border-radius:50% 50% 50% 12%; color:#fff; background:var(--tg-teal); }
+    .nav-link { color:#4e626f; font-weight:600; }
+    .nav-link:hover,.nav-link.active { color:var(--tg-teal); }
+    .catalog-hero { padding:5.5rem 0 4.75rem; color:#fff; background:linear-gradient(110deg,rgba(15,54,64,.91),rgba(8,126,131,.74)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=80') center 48%/cover; }
+    .catalog-hero h1 { font-size:clamp(2.5rem,5vw,4rem); font-weight:800; letter-spacing:-.06em; }
+    .catalog-hero p { max-width:620px; color:rgba(255,255,255,.83); font-size:1.08rem; }
+    .catalog-section { padding:4.5rem 0 5.5rem; background:var(--tg-paper); }
+    .destination-card { overflow:hidden; height:100%; border:0; border-radius:1rem; box-shadow:0 8px 26px rgba(24,48,59,.08); transition:transform .2s ease,box-shadow .2s ease; }
+    .destination-card:hover { transform:translateY(-4px); box-shadow:0 14px 34px rgba(24,48,59,.14); }
+    .destination-card img { width:100%; height:220px; object-fit:cover; }
+    .destination-card .card-body { padding:1.2rem; }
+    .destination-card h2 { margin:0 0 .25rem; font-size:1.2rem; font-weight:750; }
+    .destination-card .country { color:var(--tg-muted); font-size:.92rem; }
+    .category { display:inline-block; margin-top:.9rem; padding:.34rem .7rem; border-radius:50rem; color:#076a6e; background:#e5f3f0; font-size:.75rem; font-weight:750; }
+    footer { padding:2.5rem 0; color:#c4d2d5; background:#142c38; }
+    footer a { color:#fff; text-decoration:none; }
+    @media(max-width:575.98px) { .catalog-hero { padding:4rem 0 3.75rem; } .catalog-section { padding:3.5rem 0 4rem; } .destination-card img { height:205px; } }
+  </style>
 </head>
 <body>
+  <!-- Navegación principal -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html"><span class="brand-mark"><i class="bi bi-compass-fill"></i></span>TravelGo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="destinos.html">Destinos</a></li>
+          <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes</a></li>
+          <li class="nav-item"><a class="nav-link" href="reservaciones.html">Reservaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-success rounded-pill px-4" href="reservaciones.html">Planear un viaje</a>
+      </div>
+    </div>
+  </nav>
+
   <main>
-    <h1>Destinos</h1>
+    <!-- Presentación del catálogo -->
+    <header class="catalog-hero">
+      <div class="container">
+        <span class="text-uppercase fw-bold small" style="letter-spacing:.14em">Tu próximo viaje te espera</span>
+        <h1 class="mt-2 mb-3">Explora nuestros destinos</h1>
+        <p class="mb-0">Desde días junto al mar hasta ciudades llenas de historia: encuentra el lugar perfecto para tu próxima aventura.</p>
+      </div>
+    </header>
+
+    <!-- Catálogo de destinos -->
+    <section class="catalog-section" aria-labelledby="catalogo-destinos">
+      <div class="container">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-2 mb-4">
+          <div><h2 id="catalogo-destinos" class="h3 fw-bold mb-1">Todos los destinos</h2><p class="text-secondary mb-0">Ocho lugares para inspirar tu próxima escapada.</p></div>
+          <span class="small text-secondary">8 destinos disponibles</span>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1510097467424-192d713fd8b2?auto=format&fit=crop&w=800&q=80" alt="Playa de arena blanca y mar turquesa en Cancún" loading="lazy"><div class="card-body"><h2>Cancún</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>México</div><span class="category">Playa</span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Costa y playa en Los Cabos" loading="lazy"><div class="card-body"><h2>Los Cabos</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>México</div><span class="category">Playa</span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" alt="Torre Eiffel en París" loading="lazy"><div class="card-body"><h2>París</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>Francia</div><span class="category">Ciudad</span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" alt="Panorama urbano de Tokio" loading="lazy"><div class="card-body"><h2>Tokio</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>Japón</div><span class="category">Ciudad</span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=800&q=80" alt="Rascacielos de Manhattan en Nueva York" loading="lazy"><div class="card-body"><h2>Nueva York</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>Estados Unidos</div><span class="category">Ciudad</span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80" alt="Coliseo romano en Roma" loading="lazy"><div class="card-body"><h2>Roma</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>Italia</div><span class="category">Cultural</span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Templo y paisaje tropical en Bali" loading="lazy"><div class="card-body"><h2>Bali</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>Indonesia</div><span class="category">Playa</span></div></article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="card destination-card"><img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=800&q=80" alt="Arquitectura y plaza de Madrid" loading="lazy"><div class="card-body"><h2>Madrid</h2><div class="country"><i class="bi bi-geo-alt me-1"></i>España</div><span class="category">Cultural</span></div></article></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+      <span><i class="bi bi-compass-fill me-2"></i><strong>TravelGo</strong> · Agencia de viajes ficticia</span>
+      <a href="mailto:hola@travelgo.mx">hola@travelgo.mx</a>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/app.js"></script>
 </body>
