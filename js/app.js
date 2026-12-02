@@ -35,6 +35,26 @@
     if (matchingOption) packageField.value = matchingOption.value;
   }
 
+  // Precarga destino, fecha y viajeros provenientes del buscador principal.
+  const query = new URLSearchParams(window.location.search);
+  const requestedDestination = query.get('destino');
+  if (requestedDestination) {
+    const matchingDestination = Array.from(destinationField.options).find(
+      (option) => option.value.toLocaleLowerCase('es-MX') === requestedDestination.trim().toLocaleLowerCase('es-MX')
+    );
+    if (matchingDestination) {
+      destinationField.value = matchingDestination.value;
+      flightMode.checked = true;
+      packageMode.checked = false;
+    }
+  }
+  const requestedDate = query.get('fecha');
+  if (requestedDate) dateField.value = requestedDate;
+  const requestedTravelers = Number.parseInt(query.get('viajeros'), 10);
+  if (Number.isInteger(requestedTravelers) && requestedTravelers >= 1 && requestedTravelers <= 20) {
+    peopleField.value = String(requestedTravelers);
+  }
+
   function syncTripMode() {
     const isFlightOnly = flightMode.checked;
     packageGroup.classList.toggle('d-none', isFlightOnly);

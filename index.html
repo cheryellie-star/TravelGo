@@ -96,11 +96,17 @@
     <!-- Buscador visual de viajes -->
     <section class="search-wrap" aria-label="Buscar viajes">
       <div class="container">
-        <form class="search-panel" action="destinos.html" method="get">
+        <form class="search-panel" action="reservaciones.html" method="get">
           <div class="row g-3 align-items-end">
             <div class="col-12 col-md-6 col-lg-4">
               <label class="search-label" for="destino"><i class="bi bi-geo-alt me-1"></i> ¿A dónde quieres ir?</label>
-              <input class="form-control" id="destino" name="destino" type="search" placeholder="Ciudad o destino">
+              <select class="form-select" id="destino" name="destino" required>
+                <option value="" selected disabled>Selecciona un destino</option>
+                <optgroup label="África"><option value="Safari en Kenia">Safari en Kenia</option></optgroup>
+                <optgroup label="América"><option value="Cancún">Cancún, México</option><option value="Los Cabos">Los Cabos, México</option><option value="Nueva York">Nueva York, Estados Unidos</option></optgroup>
+                <optgroup label="Asia"><option value="Bali">Bali, Indonesia</option><option value="Kioto">Kioto, Japón</option><option value="Tokio">Tokio, Japón</option></optgroup>
+                <optgroup label="Europa"><option value="Madrid">Madrid, España</option><option value="París">París, Francia</option><option value="Roma">Roma, Italia</option><option value="Santorini">Santorini, Grecia</option></optgroup>
+              </select>
             </div>
             <div class="col-6 col-md-3 col-lg-3">
               <label class="search-label" for="fecha"><i class="bi bi-calendar3 me-1"></i> Fecha de salida</label>
@@ -140,9 +146,9 @@
           <a class="link-success fw-bold text-decoration-none" href="paquetes.html">Explorar paquetes <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
         <div class="row g-4">
-          <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Vista de París al atardecer" loading="lazy"><div class="card-body"><span class="package-tag">Cultura y ciudad</span><h3>París romántico</h3><p>5 días para perderte entre museos, cafés y calles llenas de historia.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $18,900 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete París romántico"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
+          <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Vista de París al atardecer" loading="lazy"><div class="card-body"><span class="package-tag">Cultura y ciudad</span><h3>París romántico</h3><p>7 días para perderte entre museos, cafés y calles llenas de historia.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $52,500 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete París romántico"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
           <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" alt="Playa tropical de aguas turquesa" loading="lazy"><div class="card-body"><span class="package-tag">Sol y descanso</span><h3>Escapada al Caribe</h3><p>6 días de mar, sabor local y tiempo para desconectar de la rutina.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $14,500 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete Escapada al Caribe"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
-          <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=900&q=80" alt="Monte Fuji y paisaje japonés" loading="lazy"><div class="card-body"><span class="package-tag">Aventura y tradición</span><h3>Japón esencial</h3><p>10 días entre templos, gastronomía y el ritmo vibrante de Tokio.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $32,800 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete Japón esencial"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
+          <div class="col-12 col-md-6 col-lg-4"><article class="card package-card h-100"><img class="package-img" src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=900&q=80" alt="Monte Fuji y paisaje japonés" loading="lazy"><div class="card-body"><span class="package-tag">Aventura y tradición</span><h3>Japón esencial</h3><p>11 días entre templos, gastronomía y el ritmo vibrante de Tokio.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="package-price">Desde $46,276 MXN</span><a class="btn btn-outline-success rounded-pill" href="paquetes.html" aria-label="Ver paquete Japón esencial"><i class="bi bi-arrow-right"></i></a></div></div></article></div>
         </div>
       </div>
     </section>
